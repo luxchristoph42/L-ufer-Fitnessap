@@ -2,16 +2,17 @@ tailwind.config = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', '"Helvetica Neue"', 'sans-serif'],
+                sans: ['"Plus Jakarta Sans"', '"Inter"', '-apple-system', 'sans-serif'],
             },
             colors: {
-                chrome: {
-                    bg: '#F4F5F7',        // Kühles Hellgrau
-                    surface: '#FFFFFF',   // Reines Weiß
-                    silver: '#E5E7EB',    // Feine Metall-Linie
-                    muted: '#86868B',     // Dezentes Apple-Grau
-                    ink: '#1D1D1F',       // Tiefes Anthrazit
-                    accent: '#2C2C2E'     // Dunkles Graphit
+                luma: {
+                    bg: '#09090B',
+                    card: 'rgba(24, 24, 27, 0.65)',
+                    border: 'rgba(255, 255, 255, 0.08)',
+                    borderHover: 'rgba(255, 255, 255, 0.2)',
+                    text: '#FAFAFA',
+                    muted: '#A1A1AA',
+                    accent: '#FFFFFF'
                 }
             }
         }
