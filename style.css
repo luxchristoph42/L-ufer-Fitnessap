@@ -1,0 +1,17 @@
+```css
+/* Styling für aktive vs. inaktive Auswahl-Buttons im Café-Design */
+.option-btn {
+    background-color: #FAF8F5;
+    border-color: #E6DFD3;
+    color: #2C2520;
+}
+
+.option-btn:hover {
+    border-color: #786E65;
+}
+
+.active-btn {
+    background-color: #2C2520 !important;
+    border-color: #2C2520 !important;
+    color: #FFFFFF !important;
+}
