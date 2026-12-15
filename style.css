@@ -1,49 +1,56 @@
-/* Tiefes Schwarz mit subtilen digitalen Lichtverläufen (Luma-Style) */
 body {
-    background-color: #09090B;
-    background-image: 
-        radial-gradient(circle at 50% -15%, rgba(120, 119, 198, 0.22), transparent 55%),
-        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.08), transparent 45%);
-    background-attachment: fixed;
-    color: #FAFAFA;
+    background-color: #F8FAFC;
+    color: #1E293B;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.015em;
 }
 
-/* Digitales Glassmorphism-Panel */
-.luma-card {
-    background: rgba(20, 20, 23, 0.65);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+/* Sektions-Block mit blauem linken Akzentbalken wie im Screenshot */
+.report-section {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    border-left: 5px solid #0B5394;
 }
 
-/* Auswahl-Buttons */
+/* Blaue Kennzahlen-Zeile */
+.metric-banner {
+    background-color: #DCEBF7;
+    border-left: 4px solid #0B5394;
+}
+
+/* Grüne Status-Box */
+.status-positive {
+    background-color: #E6F0DC;
+    color: #3B661E;
+}
+
+/* Orange Hinweis-Box */
+.status-warning {
+    background-color: #FBE6D4;
+    color: #7A3E10;
+}
+
+/* Auswahl-Buttons im klaren Tabellendesign */
 .option-btn {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #A1A1AA;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #1E293B;
+    transition: all 0.15s ease;
 }
 
 .option-btn:hover {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #FAFAFA;
+    background-color: #F1F5F9;
+    border-color: #0B5394;
 }
 
-/* Aktiver Zustand: Strahlendes Weiß auf Dunkel */
 .active-btn {
-    background: #FAFAFA !important;
-    border-color: #FAFAFA !important;
-    color: #09090B !important;
+    background-color: #DCEBF7 !important;
+    border: 1.5px solid #0B5394 !important;
+    color: #0B5394 !important;
     font-weight: 600 !important;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
 }
 
-/* Anpassung der dynamischen Übungs-Karten im Modal */
 #exercise-list > div {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: #F8FAFC !important;
+    border-left: 3px solid #0B5394 !important;
+    border-radius: 4px !important;
 }
