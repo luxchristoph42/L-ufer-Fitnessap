@@ -1,124 +1,149 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STRIDE — Lauf-Kraft & Prävention</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <title>STRIDE — Trainings- & Präventionsbericht</title>
     <script src="https://tailwindcss.com"></script>
     <script src="config.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-sans min-h-screen selection:bg-white selection:text-black">
+<body class="font-sans min-h-screen">
 
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center px-6">
-        <div class="w-full max-w-sm luma-card p-8 rounded-3xl">
-            <span class="text-xs font-medium text-luma-muted tracking-wider uppercase">Stride</span>
-            <h1 class="text-2xl font-semibold tracking-tight mt-2 mb-1.5">Willkommen zurück</h1>
-            <p class="text-luma-muted text-sm mb-7">Krafttraining & Prävention für Läufer.</p>
-            <form onsubmit="handleLogin(event)" class="space-y-3.5">
-                <input type="text" id="login-name" placeholder="Dein Name" required class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition">
-                <input type="email" value="runner@stride.app" required class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-zinc-400 focus:outline-none focus:border-white/40 transition">
-                <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-xl text-sm transition mt-2">Anmelden</button>
+        <div class="w-full max-w-md bg-white p-8 border border-report-border border-l-[6px] border-l-report-blue shadow-sm">
+            <h1 class="text-2xl font-normal text-report-blue mb-2">Stride Athleten-Portal</h1>
+            <p class="text-report-muted text-sm mb-6">Strukturiertes Krafttraining & Präventions-Tracking für Läufer.</p>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-report-ink mb-1">Name</label>
+                    <input type="text" id="login-name" placeholder="z. B. Alex" required class="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-report-blue">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-report-ink mb-1">E-Mail</label>
+                    <input type="email" value="runner@stride.app" required class="w-full px-3.5 py-2.5 border border-slate-300 text-sm text-report-muted focus:outline-none focus:border-report-blue">
+                </div>
+                <button type="submit" class="w-full bg-report-blue hover:bg-report-blueHover text-white font-medium py-3 text-sm transition">
+                    Anmelden
+                </button>
             </form>
         </div>
     </div>
 
     <!-- HAUPT-APP -->
-    <div id="app-screen" class="hidden pb-24">
-        <header class="sticky top-0 z-10 bg-[#09090B]/80 backdrop-blur-xl border-b border-white/[0.07]">
-            <div class="max-w-xl mx-auto px-6 py-4 flex justify-between items-center">
-                <span class="font-semibold tracking-tight text-base">stride</span>
+    <div id="app-screen" class="hidden pb-20">
+        <header class="bg-white border-b border-report-border">
+            <div class="max-w-3xl mx-auto px-6 py-4 flex justify-between items-center">
+                <span class="font-semibold text-report-blue tracking-wide text-sm uppercase">Stride Performance</span>
                 <div class="flex items-center gap-5 text-xs">
-                    <span id="user-greeting" class="text-luma-muted">Alex</span>
-                    <button onclick="handleLogout()" class="text-zinc-400 hover:text-white transition">Abmelden</button>
+                    <span id="user-greeting" class="text-report-muted font-medium">Alex</span>
+                    <button onclick="handleLogout()" class="text-report-blue hover:underline">Abmelden</button>
                 </div>
             </div>
         </header>
 
-        <main class="max-w-xl mx-auto px-6 pt-10 space-y-6">
-            <!-- DASHBOARD -->
-            <section class="luma-card p-6 sm:p-8 rounded-3xl">
-                <div class="flex justify-between items-center mb-6">
+        <main class="max-w-3xl mx-auto mt-6 space-y-6 px-4 sm:px-6">
+
+            <!-- SEKTION 1: TRAININGS-WÜRDIGUNG & STATUS -->
+            <section class="report-section p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-normal text-report-blue mb-5">Trainingsstatus</h2>
+
+                <!-- Grüne Status-Meldung (wie im Screenshot oben) -->
+                <div class="status-positive p-4 rounded-sm text-sm leading-relaxed mb-3 flex items-start gap-3">
+                    <span class="font-bold">✓</span>
                     <div>
-                        <span class="text-xs text-luma-muted">Wochenziel</span>
-                        <h2 class="text-xl font-semibold tracking-tight mt-0.5">Fortschritt</h2>
-                    </div>
-                    <span class="text-xs text-zinc-300 bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full">
-                        <span id="streak-count" class="font-semibold text-white">3</span> Wochen Serie
-                    </span>
-                </div>
-
-                <div class="space-y-2.5">
-                    <div class="flex justify-between text-xs">
-                        <span class="text-luma-muted"><strong id="completed-count" class="text-white font-semibold">1</strong> von <strong class="text-white font-semibold">2</strong> Einheiten</span>
-                        <span id="goal-badge" class="text-zinc-300">1 verbleibend</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-white transition-all duration-500" style="width: 50%;"></div>
+                        Dein aktuelles Wochenpensum umfasst <strong id="completed-count">1</strong> von <strong>2</strong> geplanten Krafteinheiten. Die kontinuierliche Belastungssteuerung unterstützt die Sehnen- und Gelenkstabilität.
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4 mt-7 pt-6 border-t border-white/[0.07] text-xs">
-                    <div><span class="text-luma-muted block mb-1">Fokus</span><strong id="stat-focus" class="text-sm font-medium text-white">Stabilisation</strong></div>
-                    <div><span class="text-luma-muted block mb-1">Prävention</span><strong id="stat-injury" class="text-sm font-medium text-white">Achillessehne</strong></div>
-                    <div><span class="text-luma-muted block mb-1">Volumen</span><strong class="text-sm font-medium text-white"><span id="total-minutes">20</span> Min</strong></div>
+                <!-- Orange Hinweis-Box (wie im Screenshot darunter) -->
+                <div class="status-warning p-4 rounded-sm text-sm leading-relaxed flex items-start gap-3">
+                    <span class="font-bold">!</span>
+                    <div>
+                        <span id="goal-badge" class="font-semibold">Noch 1 Einheit verbleibend:</span> Für eine nachhaltige Verletzungsprävention sollten beide wöchentlichen Einheiten absolviert werden.
+                    </div>
                 </div>
             </section>
 
-            <!-- KONFIGURATOR -->
-            <section class="luma-card p-6 sm:p-8 rounded-3xl space-y-7">
-                <div>
-                    <span class="text-xs text-luma-muted">Session</span>
-                    <h2 class="text-xl font-semibold tracking-tight mt-0.5">Einheit anpassen</h2>
+            <!-- SEKTION 2: WESENTLICHE KENNZAHLEN -->
+            <section class="report-section p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-normal text-report-blue mb-5">Wesentliche Kennzahlen</h2>
+
+                <!-- Hellblaues Kennzahlen-Banner -->
+                <div class="metric-banner p-4 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                    <div class="text-report-blue font-medium text-base">Wochenvolumen</div>
+                    <div>
+                        <span class="block text-xs font-bold text-report-ink">Aktuell</span>
+                        <span class="text-sm text-report-ink"><span id="total-minutes">20</span> Min. / Woche</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-report-ink">Trainingsserie</span>
+                        <span class="text-sm text-report-ink"><span id="streak-count">3</span> Wochen aktiv</span>
+                    </div>
                 </div>
 
+                <!-- Fortschrittsbalken & Fokus-Übersicht -->
+                <div class="space-y-4 text-sm text-report-ink">
+                    <div>
+                        <div class="flex justify-between text-xs text-report-muted mb-1.5">
+                            <span>Zielerreichung (2× Krafttraining / Woche)</span>
+                            <span>Fokus: <strong id="stat-focus" class="text-report-ink">Stabilisation</strong> · Prävention: <strong id="stat-injury" class="text-report-blue">Achillessehne</strong></span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-report-blue transition-all duration-500" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKTION 3: EINHEIT KONFIGURIEREN -->
+            <section class="report-section p-6 sm:p-8 shadow-sm space-y-6">
+                <h2 class="text-2xl font-normal text-report-blue">Einheit konfigurieren</h2>
+
                 <div>
-                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Trainingsfokus</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-report-muted mb-2.5">1. Trainingsfokus</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <button type="button" onclick="selectOption('focus', 'Stabilisation', this)" class="option-btn active-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Stabilisation</button>
-                        <button type="button" onclick="selectOption('focus', 'Lauf-Kraft', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Lauf-Kraft</button>
-                        <button type="button" onclick="selectOption('focus', 'Mobilität', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Mobilität</button>
-                        <button type="button" onclick="selectOption('focus', 'Regeneration', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Regeneration</button>
+                        <button type="button" onclick="selectOption('focus', 'Stabilisation', this)" class="option-btn active-btn py-2.5 px-3 text-left text-xs">Stabilisation</button>
+                        <button type="button" onclick="selectOption('focus', 'Lauf-Kraft', this)" class="option-btn py-2.5 px-3 text-left text-xs">Lauf-Kraft</button>
+                        <button type="button" onclick="selectOption('focus', 'Mobilität', this)" class="option-btn py-2.5 px-3 text-left text-xs">Mobilität</button>
+                        <button type="button" onclick="selectOption('focus', 'Regeneration', this)" class="option-btn py-2.5 px-3 text-left text-xs">Regeneration</button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Dauer</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-report-muted mb-2.5">2. Verfügbare Zeit</label>
                     <div class="grid grid-cols-4 gap-2">
-                        <button type="button" onclick="selectOption('time', '10', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">10 Min</button>
-                        <button type="button" onclick="selectOption('time', '15', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">15 Min</button>
-                        <button type="button" onclick="selectOption('time', '20', this)" class="option-btn active-btn py-2.5 rounded-xl text-center text-xs font-medium">20 Min</button>
-                        <button type="button" onclick="selectOption('time', '30', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">30 Min</button>
+                        <button type="button" onclick="selectOption('time', '10', this)" class="option-btn py-2.5 text-center text-xs">10 Min</button>
+                        <button type="button" onclick="selectOption('time', '15', this)" class="option-btn py-2.5 text-center text-xs">15 Min</button>
+                        <button type="button" onclick="selectOption('time', '20', this)" class="option-btn active-btn py-2.5 text-center text-xs">20 Min</button>
+                        <button type="button" onclick="selectOption('time', '30', this)" class="option-btn py-2.5 text-center text-xs">30 Min</button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Gezielte Prävention</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-report-muted mb-2.5">3. Gezielte Prävention / Beschwerden</label>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <button type="button" onclick="selectOption('injury', 'Keine Beschwerden', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Keine Beschwerden</button>
-                        <button type="button" onclick="selectOption('injury', 'Achillessehne', this)" class="option-btn active-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Achillessehne</button>
-                        <button type="button" onclick="selectOption('injury', 'Shin Splints (Schienbein)', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Shin Splints</button>
-                        <button type="button" onclick="selectOption('injury', 'Läuferknie', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Läuferknie</button>
-                        <button type="button" onclick="selectOption('injury', 'Plantarfaszie (Fußsohle)', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Plantarfaszie</button>
-                        <button type="button" onclick="selectOption('injury', 'Hüfte & Gesäß', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Hüfte & Gesäß</button>
+                        <button type="button" onclick="selectOption('injury', 'Keine Beschwerden', this)" class="option-btn py-2.5 px-3 text-left text-xs">Keine Beschwerden</button>
+                        <button type="button" onclick="selectOption('injury', 'Achillessehne', this)" class="option-btn active-btn py-2.5 px-3 text-left text-xs">Achillessehne</button>
+                        <button type="button" onclick="selectOption('injury', 'Shin Splints (Schienbein)', this)" class="option-btn py-2.5 px-3 text-left text-xs">Shin Splints</button>
+                        <button type="button" onclick="selectOption('injury', 'Läuferknie', this)" class="option-btn py-2.5 px-3 text-left text-xs">Läuferknie</button>
+                        <button type="button" onclick="selectOption('injury', 'Plantarfaszie (Fußsohle)', this)" class="option-btn py-2.5 px-3 text-left text-xs">Plantarfaszie</button>
+                        <button type="button" onclick="selectOption('injury', 'Hüfte & Gesäß', this)" class="option-btn py-2.5 px-3 text-left text-xs">Hüfte & Gesäß</button>
                     </div>
                 </div>
 
-                <button onclick="startWorkout()" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-xl text-sm transition shadow-[0_0_25px_rgba(255,255,255,0.12)]">
-                    Einheit starten
+                <button onclick="startWorkout()" class="w-full bg-report-blue hover:bg-report-blueHover text-white font-medium py-3.5 text-sm transition">
+                    Trainingseinheit starten
                 </button>
             </section>
         </main>
     </div>
 
     <!-- WORKOUT MODAL -->
-    <div id="workout-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="luma-card w-full max-w-lg rounded-3xl p-7 max-h-[90vh] overflow-y-auto space-y-5">
-            <div class="flex justify-between items-start border-b border-white/10 pb-4">
+    <div id="workout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg border-l-[6px] border-l-report-blue p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 shadow-xl">
+            <div class="flex justify-between items-start border-b border-report-border pb-4">
                 <div>
                     <span id="modal-meta" class="text-xs text-luma-muted"></span>
                     <h3 id="modal-title" class="text-lg font-semibold mt-1"></h3>
