@@ -1,131 +1,114 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STRIDE — Lauf-Kraft & Prävention</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <script src="https://tailwindcss.com"></script>
     <script src="config.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-sans min-h-screen selection:bg-chrome-ink selection:text-white">
+<body class="font-sans min-h-screen selection:bg-white selection:text-black">
 
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center px-6">
-        <div class="w-full max-w-sm chrome-card p-9 rounded-3xl">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chrome-muted mb-3">Stride System</p>
-            <h1 class="text-2xl font-semibold tracking-tight mb-2">Anmeldung</h1>
-            <p class="text-chrome-muted text-sm mb-8 leading-relaxed">Strukturiertes Krafttraining und Prävention für Läufer.</p>
-            
-            <form onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <input type="text" id="login-name" placeholder="Name" required 
-                        class="w-full px-4 py-3.5 rounded-xl bg-white/80 border border-chrome-silver text-sm focus:outline-none focus:border-chrome-ink transition">
-                </div>
-                <div>
-                    <input type="email" value="runner@stride.app" required 
-                        class="w-full px-4 py-3.5 rounded-xl bg-white/80 border border-chrome-silver text-sm text-chrome-muted focus:outline-none focus:border-chrome-ink transition">
-                </div>
-                <button type="submit" 
-                    class="w-full bg-chrome-ink hover:bg-black text-white font-medium py-3.5 rounded-xl text-sm tracking-wide transition mt-2">
-                    Fortfahren
-                </button>
+        <div class="w-full max-w-sm luma-card p-8 rounded-3xl">
+            <span class="text-xs font-medium text-luma-muted tracking-wider uppercase">Stride</span>
+            <h1 class="text-2xl font-semibold tracking-tight mt-2 mb-1.5">Willkommen zurück</h1>
+            <p class="text-luma-muted text-sm mb-7">Krafttraining & Prävention für Läufer.</p>
+            <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                <input type="text" id="login-name" placeholder="Dein Name" required class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40 transition">
+                <input type="email" value="runner@stride.app" required class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-zinc-400 focus:outline-none focus:border-white/40 transition">
+                <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-xl text-sm transition mt-2">Anmelden</button>
             </form>
         </div>
     </div>
 
     <!-- HAUPT-APP -->
     <div id="app-screen" class="hidden pb-24">
-        <header class="sticky top-0 z-10 bg-white/70 backdrop-blur-xl border-b border-chrome-silver/70">
-            <div class="max-w-2xl mx-auto px-6 py-4 flex justify-between items-center">
-                <span class="font-semibold tracking-[0.18em] text-xs uppercase">Stride</span>
-                <div class="flex items-center gap-6">
-                    <span id="user-greeting" class="text-xs text-chrome-muted font-medium">Alex</span>
-                    <button onclick="handleLogout()" class="text-xs text-chrome-ink hover:opacity-60 transition">Abmelden</button>
+        <header class="sticky top-0 z-10 bg-[#09090B]/80 backdrop-blur-xl border-b border-white/[0.07]">
+            <div class="max-w-xl mx-auto px-6 py-4 flex justify-between items-center">
+                <span class="font-semibold tracking-tight text-base">stride</span>
+                <div class="flex items-center gap-5 text-xs">
+                    <span id="user-greeting" class="text-luma-muted">Alex</span>
+                    <button onclick="handleLogout()" class="text-zinc-400 hover:text-white transition">Abmelden</button>
                 </div>
             </div>
         </header>
 
-        <main class="max-w-2xl mx-auto px-6 pt-10 space-y-8">
-            
+        <main class="max-w-xl mx-auto px-6 pt-10 space-y-6">
             <!-- DASHBOARD -->
-            <section class="chrome-card p-7 sm:p-9 rounded-3xl">
-                <div class="flex justify-between items-baseline mb-6">
+            <section class="luma-card p-6 sm:p-8 rounded-3xl">
+                <div class="flex justify-between items-center mb-6">
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-chrome-muted">Wochenziel</p>
-                        <h2 class="text-xl font-semibold tracking-tight mt-1">Trainingsfortschritt</h2>
+                        <span class="text-xs text-luma-muted">Wochenziel</span>
+                        <h2 class="text-xl font-semibold tracking-tight mt-0.5">Fortschritt</h2>
                     </div>
-                    <span class="text-xs font-medium text-chrome-muted border border-chrome-silver bg-white/60 px-3 py-1 rounded-full">
-                        Serie: <span id="streak-count" class="text-chrome-ink font-semibold">3</span> Wochen
+                    <span class="text-xs text-zinc-300 bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full">
+                        <span id="streak-count" class="font-semibold text-white">3</span> Wochen Serie
                     </span>
                 </div>
 
                 <div class="space-y-2.5">
                     <div class="flex justify-between text-xs">
-                        <span class="text-chrome-muted"><strong id="completed-count" class="text-chrome-ink font-semibold">1</strong> von <strong class="text-chrome-ink font-semibold">2</strong> Einheiten absolviert</span>
-                        <span id="goal-badge" class="font-medium text-chrome-ink">1 verbleibend</span>
+                        <span class="text-luma-muted"><strong id="completed-count" class="text-white font-semibold">1</strong> von <strong class="text-white font-semibold">2</strong> Einheiten</span>
+                        <span id="goal-badge" class="text-zinc-300">1 verbleibend</span>
                     </div>
-                    <div class="w-full h-1.5 bg-chrome-silver rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-chrome-ink transition-all duration-500" style="width: 50%;"></div>
+                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-white transition-all duration-500" style="width: 50%;"></div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-chrome-silver/80">
-                    <div>
-                        <span class="text-[11px] uppercase tracking-wider text-chrome-muted block">Fokus</span>
-                        <strong id="stat-focus" class="text-sm font-medium mt-1 block">Stabilisation</strong>
-                    </div>
-                    <div>
-                        <span class="text-[11px] uppercase tracking-wider text-chrome-muted block">Prävention</span>
-                        <strong id="stat-injury" class="text-sm font-medium mt-1 block">Achillessehne</strong>
-                    </div>
-                    <div>
-                        <span class="text-[11px] uppercase tracking-wider text-chrome-muted block">Volumen</span>
-                        <strong class="text-sm font-medium mt-1 block"><span id="total-minutes">20</span> Min</strong>
-                    </div>
+                <div class="grid grid-cols-3 gap-4 mt-7 pt-6 border-t border-white/[0.07] text-xs">
+                    <div><span class="text-luma-muted block mb-1">Fokus</span><strong id="stat-focus" class="text-sm font-medium text-white">Stabilisation</strong></div>
+                    <div><span class="text-luma-muted block mb-1">Prävention</span><strong id="stat-injury" class="text-sm font-medium text-white">Achillessehne</strong></div>
+                    <div><span class="text-luma-muted block mb-1">Volumen</span><strong class="text-sm font-medium text-white"><span id="total-minutes">20</span> Min</strong></div>
                 </div>
             </section>
 
             <!-- KONFIGURATOR -->
-            <section class="chrome-card p-7 sm:p-9 rounded-3xl space-y-8">
+            <section class="luma-card p-6 sm:p-8 rounded-3xl space-y-7">
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-chrome-muted">Konfiguration</p>
-                    <h2 class="text-xl font-semibold tracking-tight mt-1">Einheit zusammenstellen</h2>
+                    <span class="text-xs text-luma-muted">Session</span>
+                    <h2 class="text-xl font-semibold tracking-tight mt-0.5">Einheit anpassen</h2>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-chrome-muted mb-3">01 — Trainingsfokus</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <button type="button" onclick="selectOption('focus', 'Stabilisation', this)" class="option-btn active-btn py-3.5 px-3 rounded-xl text-left text-xs font-medium">Stabilisation</button>
-                        <button type="button" onclick="selectOption('focus', 'Lauf-Kraft', this)" class="option-btn py-3.5 px-3 rounded-xl text-left text-xs font-medium">Lauf-Kraft</button>
-                        <button type="button" onclick="selectOption('focus', 'Mobilität', this)" class="option-btn py-3.5 px-3 rounded-xl text-left text-xs font-medium">Mobilität</button>
-                        <button type="button" onclick="selectOption('focus', 'Regeneration', this)" class="option-btn py-3.5 px-3 rounded-xl text-left text-xs font-medium">Regeneration</button>
+                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Trainingsfokus</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectOption('focus', 'Stabilisation', this)" class="option-btn active-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Stabilisation</button>
+                        <button type="button" onclick="selectOption('focus', 'Lauf-Kraft', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Lauf-Kraft</button>
+                        <button type="button" onclick="selectOption('focus', 'Mobilität', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Mobilität</button>
+                        <button type="button" onclick="selectOption('focus', 'Regeneration', this)" class="option-btn py-3 px-3 rounded-xl text-left text-xs font-medium">Regeneration</button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-chrome-muted mb-3">02 — Dauer</label>
-                    <div class="grid grid-cols-4 gap-2.5">
-                        <button type="button" onclick="selectOption('time', '10', this)" class="option-btn py-3 rounded-xl text-center text-xs font-medium">10 Min</button>
-                        <button type="button" onclick="selectOption('time', '15', this)" class="option-btn py-3 rounded-xl text-center text-xs font-medium">15 Min</button>
-                        <button type="button" onclick="selectOption('time', '20', this)" class="option-btn active-btn py-3 rounded-xl text-center text-xs font-medium">20 Min</button>
-                        <button type="button" onclick="selectOption('time', '30', this)" class="option-btn py-3 rounded-xl text-center text-xs font-medium">30 Min</button>
+                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Dauer</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="selectOption('time', '10', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">10 Min</button>
+                        <button type="button" onclick="selectOption('time', '15', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">15 Min</button>
+                        <button type="button" onclick="selectOption('time', '20', this)" class="option-btn active-btn py-2.5 rounded-xl text-center text-xs font-medium">20 Min</button>
+                        <button type="button" onclick="selectOption('time', '30', this)" class="option-btn py-2.5 rounded-xl text-center text-xs font-medium">30 Min</button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-chrome-muted mb-3">03 — Gezielte Prävention</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        <button type="button" onclick="selectOption('injury', 'Keine Beschwerden', this)" class="option-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Keine Beschwerden</button>
-                        <button type="button" onclick="selectOption('injury', 'Achillessehne', this)" class="option-btn active-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Achillessehne</button>
-                        <button type="button" onclick="selectOption('injury', 'Shin Splints (Schienbein)', this)" class="option-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Shin Splints</button>
-                        <button type="button" onclick="selectOption('injury', 'Läuferknie', this)" class="option-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Läuferknie</button>
-                        <button type="button" onclick="selectOption('injury', 'Plantarfaszie (Fußsohle)', this)" class="option-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Plantarfaszie</button>
-                        <button type="button" onclick="selectOption('injury', 'Hüfte & Gesäß', this)" class="option-btn py-3.5 px-3.5 rounded-xl text-left text-xs font-medium">Hüfte & Gesäß</button>
+                    <label class="block text-xs font-medium text-luma-muted mb-2.5">Gezielte Prävention</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="selectOption('injury', 'Keine Beschwerden', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Keine Beschwerden</button>
+                        <button type="button" onclick="selectOption('injury', 'Achillessehne', this)" class="option-btn active-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Achillessehne</button>
+                        <button type="button" onclick="selectOption('injury', 'Shin Splints (Schienbein)', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Shin Splints</button>
+                        <button type="button" onclick="selectOption('injury', 'Läuferknie', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Läuferknie</button>
+                        <button type="button" onclick="selectOption('injury', 'Plantarfaszie (Fußsohle)', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Plantarfaszie</button>
+                        <button type="button" onclick="selectOption('injury', 'Hüfte & Gesäß', this)" class="option-btn py-3 px-3.5 rounded-xl text-left text-xs font-medium">Hüfte & Gesäß</button>
                     </div>
                 </div>
 
-                <button onclick="startWorkout()" class="w-full bg-chrome-ink hover:bg-black text-white font-medium py-4 rounded-xl text-xs uppercase tracking-[0.15em] transition shadow-sm">
+                <button onclick="startWorkout()" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-xl text-sm transition shadow-[0_0_25px_rgba(255,255,255,0.12)]">
                     Einheit starten
                 </button>
             </section>
@@ -133,19 +116,19 @@
     </div>
 
     <!-- WORKOUT MODAL -->
-    <div id="workout-modal" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="chrome-card w-full max-w-lg rounded-3xl p-7 max-h-[90vh] overflow-y-auto space-y-6">
-            <div class="flex justify-between items-start border-b border-chrome-silver pb-4">
+    <div id="workout-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="luma-card w-full max-w-lg rounded-3xl p-7 max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex justify-between items-start border-b border-white/10 pb-4">
                 <div>
-                    <span id="modal-meta" class="text-[11px] font-semibold uppercase tracking-[0.15em] text-chrome-muted"></span>
-                    <h3 id="modal-title" class="text-xl font-semibold tracking-tight mt-1"></h3>
+                    <span id="modal-meta" class="text-xs text-luma-muted"></span>
+                    <h3 id="modal-title" class="text-lg font-semibold mt-1"></h3>
                 </div>
-                <button onclick="closeWorkoutModal()" class="w-8 h-8 rounded-full bg-cafe-sand text-sm">✕</button>
+                <button onclick="closeWorkoutModal()" class="text-xs text-luma-muted hover:text-white px-2.5 py-1 rounded-lg bg-white/5">Schließen</button>
             </div>
-            <div id="injury-tip-box" class="bg-cafe-sand/70 p-4 rounded-2xl text-sm"></div>
+            <div id="injury-tip-box" class="bg-white/[0.04] border border-white/10 p-4 rounded-2xl text-xs text-zinc-300 leading-relaxed"></div>
             <div id="exercise-list" class="space-y-2.5"></div>
-            <button onclick="completeWorkout()" class="w-full bg-cafe-espresso text-white font-semibold py-3.5 rounded-2xl text-sm">
-                ✓ Workout abschließen & speichern
+            <button onclick="completeWorkout()" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-xl text-sm transition">
+                Einheit abschließen
             </button>
         </div>
     </div>
