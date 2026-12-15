@@ -1,37 +1,49 @@
-/* Subtiler Chrom- & Silber-Hintergrund */
+/* Tiefes Schwarz mit subtilen digitalen Lichtverläufen (Luma-Style) */
 body {
-    background: radial-gradient(circle at 15% 10%, #FFFFFF 0%, #ECEEF2 45%, #DFE3E8 100%);
+    background-color: #09090B;
+    background-image: 
+        radial-gradient(circle at 50% -15%, rgba(120, 119, 198, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.08), transparent 45%);
     background-attachment: fixed;
-    color: #1D1D1F;
+    color: #FAFAFA;
     -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.015em;
 }
 
-/* Glänzende, lichtdurchlässige Chrom-Karten */
-.chrome-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(244, 245, 248, 0.78));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+/* Digitales Glassmorphism-Panel */
+.luma-card {
+    background: rgba(20, 20, 23, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Minimalistische Auswahl-Buttons */
+/* Auswahl-Buttons */
 .option-btn {
-    background: rgba(255, 255, 255, 0.65);
-    border: 1px solid #DCDFE4;
-    color: #1D1D1F;
-    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #A1A1AA;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .option-btn:hover {
-    background: #FFFFFF;
-    border-color: #A1A1AA;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #FAFAFA;
 }
 
-/* Aktiver Zustand in dunklem, poliertem Graphit */
+/* Aktiver Zustand: Strahlendes Weiß auf Dunkel */
 .active-btn {
-    background: linear-gradient(180deg, #2C2C2E 0%, #141416 100%) !important;
-    border-color: #141416 !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    background: #FAFAFA !important;
+    border-color: #FAFAFA !important;
+    color: #09090B !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+/* Anpassung der dynamischen Übungs-Karten im Modal */
+#exercise-list > div {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
 }
