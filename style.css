@@ -1,17 +1,37 @@
-```css
-/* Styling für aktive vs. inaktive Auswahl-Buttons im Café-Design */
+/* Subtiler Chrom- & Silber-Hintergrund */
+body {
+    background: radial-gradient(circle at 15% 10%, #FFFFFF 0%, #ECEEF2 45%, #DFE3E8 100%);
+    background-attachment: fixed;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Glänzende, lichtdurchlässige Chrom-Karten */
+.chrome-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(244, 245, 248, 0.78));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Minimalistische Auswahl-Buttons */
 .option-btn {
-    background-color: #FAF8F5;
-    border-color: #E6DFD3;
-    color: #2C2520;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #DCDFE4;
+    color: #1D1D1F;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .option-btn:hover {
-    border-color: #786E65;
+    background: #FFFFFF;
+    border-color: #A1A1AA;
 }
 
+/* Aktiver Zustand in dunklem, poliertem Graphit */
 .active-btn {
-    background-color: #2C2520 !important;
-    border-color: #2C2520 !important;
+    background: linear-gradient(180deg, #2C2C2E 0%, #141416 100%) !important;
+    border-color: #141416 !important;
     color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
